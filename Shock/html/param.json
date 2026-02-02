@@ -19,7 +19,7 @@
 	"vvTestTitle": "[PARAM:TestTitle]",
 	"vvWidth": "[PARAM:Width]",
 	"vvType": "[PARAM:Type]",
-	"vvPolarity": "[PARAM:Polarity]",
+	"vvPolarity": "[PARAM:CurrPolarity]",
 	"vvStartTime": "[PARAM:StartTime]",
 	"vvPulses": "[PARAM:Pulses]",
 	"vvChannels":
