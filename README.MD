@@ -120,6 +120,23 @@ curl -u Control:control http://localhost/control/?resume
 |---------|----------|-------------|
 | Menu | `/control/?menu={id}` | Execute menu command by ID |
 
+Use the menu command to change the active test mode before issuing mode-specific controls:
+
+| Menu ID | Constant | Test Mode |
+|---------|----------|-----------|
+| 32828 | `ID_TEST_SINE` | Sine |
+| 32829 | `ID_TEST_SYSTEMCHECK` | System Check |
+| 32830 | `ID_TEST_RANDOM` | Random |
+| 32832 | `ID_TEST_SHOCK` | Shock |
+| 32833 | `ID_TEST_DATAREPLAY` | Field Data Replication (FDR) |
+| 32918 | `ID_TEST_TRANSIENT` | Transient |
+
+Example — switch to Random mode before running a Random test:
+```bash
+curl http://localhost/control/?menu=32830
+curl http://localhost/control/?run
+```
+
 ### Test Schedule Level
 
 | Command | Endpoint | Description |
@@ -304,11 +321,30 @@ vibrationview-api-http/
 ├── System Check/
 │   └── html/
 │       └── param.json
-└── Transient/
-    └── html/
-        ├── param.json
-        └── vectors.html
+├── Transient/
+│   └── html/
+│       ├── param.json
+│       └── vectors.html
+└── tests/
+    ├── requirements.txt
+    └── test_vibrationview_api.py
 ```
+
+## Testing
+
+Run pytest tests to verify the VibrationVIEW HTTP interface:
+
+```bash
+cd tests
+pip install -r requirements.txt
+pytest test_vibrationview_api.py -v
+```
+
+**Prerequisites:**
+- VibrationVIEW running (with controller or in demo mode)
+- Web Server enabled in VibrationVIEW settings
+- Templates installed in `c:\VibrationVIEW\Templates\`
+- Update `AUTH` credentials in test file if needed
 
 ## VibrationVIEW Software Requirements
 
