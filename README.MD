@@ -75,7 +75,7 @@ Example with username `Control` and password `control`:
 curl -u Control:control http://localhost/control/?resume
 ```
 
-**Note:** VibrationVIEW uses HTTP (not HTTPS). All traffic, including credentials, is transmitted in plain text. Use only on trusted networks.
+**Note:** VibrationVIEW uses HTTP (not HTTPS). All traffic, including credentials, is transmitted in plain text. Use only on trusted networks. See [VibrationVIEW-API-REST](https://github.com/VibrationResearch/VibrationVIEW-API-REST) for a complete Flask solution including HTTPS.
 
 ### Test Control
 
