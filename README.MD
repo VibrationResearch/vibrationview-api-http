@@ -56,6 +56,8 @@ Each test mode has its own `param.json` template located in `{TestMode}/html/par
 | System Check | `c:\VibrationVIEW\Templates\System Check\html\param.json` | System check |
 | Transient | `c:\VibrationVIEW\Templates\Transient\html\param.json` | Transient capture |
 
+**Note:** The `param.json` templates are hard coded to 32 channels. Edit the `param.json` files to expand as required.
+
 ## REST API Control Commands
 
 The following control commands are available via the VibrationVIEW HTTP interface. Commands are issued by navigating to `/control/?{command}`.
