@@ -58,6 +58,26 @@ Each test mode has its own `param.json` template located in `{TestMode}/html/par
 
 **Note:** The `param.json` templates are hard coded to 32 channels. Edit the `param.json` files to expand as required.
 
+### VECTOR Interface
+
+A `[VECTOR]` interface is also available for retrieving trace data in HTML format (not JSON). Create a `vectors.html` file in the test mode template folder (see [Test Mode Templates](#test-mode-templates) above):
+
+Example `vectors.html` content for Sine mode:
+```html
+[VECTOR:Header,Units,Frequency,Demand,Control]
+```
+
+Example `vectors.html` content for Random, Shock, FDR, and Transient modes:
+```html
+[VECTOR:Header,Units,Frequency,FreqDemand,FreqControl]
+```
+
+This returns HTML table data for the specified traces.
+```
+http://localhost/templates/html/vectors.html
+```
+See VibrationVIEW Help Manual: Reports and Forms > Report Vectors for available vector options.
+
 ## REST API Control Commands
 
 The following control commands are available via the VibrationVIEW HTTP interface. Commands are issued by navigating to `/control/?{command}`.
@@ -267,22 +287,27 @@ vibrationview-api-http/
 ├── README.MD
 ├── FDR/
 │   └── html/
-│       └── param.json
+│       ├── param.json
+│       └── vectors.html
 ├── Random/
 │   └── html/
-│       └── param.json
+│       ├── param.json
+│       └── vectors.html
 ├── Shock/
 │   └── html/
-│       └── param.json
+│       ├── param.json
+│       └── vectors.html
 ├── Sine/
 │   └── html/
-│       └── param.json
+│       ├── param.json
+│       └── vectors.html
 ├── System Check/
 │   └── html/
 │       └── param.json
 └── Transient/
     └── html/
-        └── param.json
+        ├── param.json
+        └── vectors.html
 ```
 
 ## VibrationVIEW Software Requirements
