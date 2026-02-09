@@ -60,13 +60,43 @@ Each test mode has its own `param.json` template located in `{TestMode}/html/par
 
 The following control commands are available via the VibrationVIEW HTTP interface. Commands are issued by navigating to `/control/?{command}`.
 
+### Authentication
+
+If user authentication is enabled in VibrationVIEW Web Server settings, use HTTP Basic Authentication:
+
+```bash
+curl -u username:password http://localhost/control/?{command}
+```
+
+Example with username `Control` and password `control`:
+```bash
+curl -u Control:control http://localhost/control/?resume
+```
+
+**Note:** VibrationVIEW uses HTTP (not HTTPS). All traffic, including credentials, is transmitted in plain text. Use only on trusted networks.
+
 ### Test Control
 
 | Command | Endpoint | Description |
 |---------|----------|-------------|
+| Run | `/control/?run` | Start test from the beginning |
+| Resume | `/control/?resume` | Resume or restart the test |
 | Stop | `/control/?stop` | Stop the current test |
-| Resume/Run | `/control/?resume` | Resume or start the test |
 | Save | `/control/?save` | Save current test data |
+| Status | `/control/?status` | Get test status |
+
+### Shaker Control
+
+| Command | Endpoint | Description |
+|---------|----------|-------------|
+| Shaker Off | `/control/?shakeroff` | Turn off shaker (powersave) |
+| Shaker On | `/control/?shakeron` | Turn on shaker (powersave) |
+
+### Menu Command
+
+| Command | Endpoint | Description |
+|---------|----------|-------------|
+| Menu | `/control/?menu={id}` | Execute menu command by ID |
 
 ### Test Schedule Level
 
@@ -101,6 +131,9 @@ These controls are available when running Sine tests (TestType = 1):
 | Sweep Frequency Down | `/control/?sweepdown` | Sweep frequency downward |
 | Sweep Frequency Up | `/control/?sweepup` | Sweep frequency upward |
 | Hold Frequency | `/control/?sweephold` | Hold at current frequency |
+| Dwell | `/control/?dwell` | Dwell at current frequency |
+| Set Output | `/control/?output={value}` | Set amplitude scaling factor |
+| Set Sweep Rate | `/control/?sweep={value}` | Set sweep rate scaling factor |
 
 ### Navigation Endpoints
 
@@ -275,7 +308,9 @@ Controllers connect via Ethernet with no special PC drivers required.
 
 #### VR9603 - Web & Email Notifications
 
-The VR9603 software add-on is required for HTTP API access and remote monitoring capabilities when using hardware controllers. In demonstration mode, no additional license is required.
+Requirements for HTTP API access:
+- **With hardware controller:** VR9603 software add-on license required
+- **Demonstration mode:** VibrationVIEW running in demo mode, no additional license required
 
 **Web Server Features:**
 - Remote control of vibration shaker tests from mobile devices or web browsers
@@ -311,6 +346,7 @@ The VR9603 software add-on is required for HTTP API access and remote monitoring
 - [VibrationVIEW Software](https://vibrationresearch.com/software/vibrationview/)
 - [VibrationVIEW Download](https://vibrationresearch.com/download-demo/)
 - [Web Server Feature](https://vibrationresearch.com/vibrationview/web-server/)
+- [Web & Email Option Setup Instructions](https://vibrationresearch.com/webinar/web-email-option-version-11/)
 - VibrationVIEW Manual (or Help File)
   - Reports and Forms 
       - Report Parameters - PARAM codes reference
